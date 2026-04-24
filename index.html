@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vincent Tran — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --border: #2a2a3a;
+    --accent: #4f8ef7;
+    --accent2: #a78bfa;
+    --accent3: #34d399;
+    --text: #e8e8f0;
+    --muted: #7a7a9a;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* ── GLOW ORBS ── */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.18;
+  }
+  .orb-1 { width: 600px; height: 600px; background: var(--accent); top: -200px; right: -200px; }
+  .orb-2 { width: 500px; height: 500px; background: var(--accent2); bottom: 10%; left: -150px; }
+  .orb-3 { width: 300px; height: 300px; background: var(--accent3); top: 50%; right: 10%; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,15,0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── SECTIONS ── */
+  section { position: relative; z-index: 1; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 4rem;
+    padding-top: 5rem;
+  }
+
+  .hero-inner { max-width: 900px; }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(79,142,247,0.3);
+    padding: 0.35rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero-name .line2 {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-bio {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 560px;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+    font-weight: 300;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.8rem;
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: #6a9ef8; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(79,142,247,0.35); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: fadeUp 1s 0.8s ease both;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    padding: 8rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .about-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 1.2rem;
+  }
+
+  .about-heading {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-text {
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+    font-size: 0.95rem;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .skill-chip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-chip:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+  .skill-chip-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .skill-chip-value {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  /* ── PROJECTS ── */
+  #projects {
+    padding: 8rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(79,142,247,0.04), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .project-card:hover::before { opacity: 1; }
+  .project-card:hover {
+    border-color: rgba(79,142,247,0.4);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .project-card.featured {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .project-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+
+  .status-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .status-live { color: var(--accent3); }
+  .status-live .status-dot { background: var(--accent3); }
+  .status-wip { color: var(--accent); }
+  .status-wip .status-dot { background: var(--accent); }
+  .status-planned { color: var(--accent2); }
+  .status-planned .status-dot { background: var(--accent2); animation: none; }
+
+  .project-title {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.8rem;
+    line-height: 1.2;
+  }
+
+  .project-desc {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .project-award {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(167,139,250,0.12);
+    border: 1px solid rgba(167,139,250,0.3);
+    color: var(--accent2);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto;
+  }
+
+  .tag {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.72rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 6px;
+    letter-spacing: 0.05em;
+  }
+
+  .project-highlights {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-highlights li {
+    display: flex;
+    gap: 0.8rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .project-highlights li::before {
+    content: '→';
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+  }
+
+  /* ── UPCOMING ── */
+  #upcoming {
+    padding: 6rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .upcoming-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .upcoming-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.8rem;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .upcoming-card::after {
+    content: 'COMING SOON';
+    position: absolute;
+    top: 1rem; right: -2rem;
+    background: var(--accent2);
+    color: #fff;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 0.25rem 2.5rem;
+    transform: rotate(35deg);
+    opacity: 0.7;
+  }
+
+  .upcoming-card:hover { border-color: var(--accent2); transform: translateY(-4px); }
+
+  .upcoming-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .upcoming-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+
+  .upcoming-desc {
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    padding: 10rem 4rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .contact-glow {
+    position: absolute;
+    width: 600px;
+    height: 300px;
+    background: radial-gradient(ellipse, rgba(79,142,247,0.12), transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .contact-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-heading {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 420px;
+    margin: 0 auto 3rem;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50%       { opacity: 1;   transform: scaleY(1.2); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    #hero { padding: 0 1.5rem; padding-top: 5rem; }
+    #about { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 3rem; }
+    #projects { padding: 5rem 1.5rem; }
+    .project-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+    #upcoming { padding: 4rem 1.5rem; }
+    #contact { padding: 6rem 1.5rem; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">VT</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#upcoming">Upcoming</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <span class="hero-tag">Software Engineering Student @ SJSU</span>
+    <h1 class="hero-name">
+      Vincent<br>
+      <span class="line2">Tran.</span>
+    </h1>
+    <p class="hero-bio">I build iOS apps, web interfaces, and AI-powered tools. Hackathon award winner. Passionate about accessible technology and shipping things that matter.</p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="https://github.com/vinceanityy" target="_blank" class="btn btn-ghost">GitHub →</a>
+      <a href="https://www.linkedin.com/in/vincent-tran-a459332b5/" target="_blank" class="btn btn-ghost">LinkedIn →</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <p class="about-label">About Me</p>
+    <h2 class="about-heading">Builder. Learner.<br>Problem Solver.</h2>
+    <p class="about-text">I'm a Software Engineering student at San Jose State University, transferring from San Joaquin Delta College. I love turning ideas into real, working products — from hardware-integrated smart devices to AI-powered mobile apps.</p>
+    <p class="about-text">I'm bilingual in English and Vietnamese, passionate about martial arts and fitness, and always have a side project in progress.</p>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-chip">
+      <div class="skill-chip-label">Languages</div>
+      <div class="skill-chip-value">Swift · Python · JS · Java</div>
+    </div>
+    <div class="skill-chip">
+      <div class="skill-chip-label">Mobile</div>
+      <div class="skill-chip-value">SwiftUI · SwiftData · Xcode</div>
+    </div>
+    <div class="skill-chip">
+      <div class="skill-chip-label">Web</div>
+      <div class="skill-chip-value">HTML · CSS · JavaScript</div>
+    </div>
+    <div class="skill-chip">
+      <div class="skill-chip-label">Tools</div>
+      <div class="skill-chip-value">Git · GitHub · VS Code</div>
+    </div>
+    <div class="skill-chip">
+      <div class="skill-chip-label">AI / APIs</div>
+      <div class="skill-chip-value">Anthropic API · URLSession</div>
+    </div>
+    <div class="skill-chip">
+      <div class="skill-chip-label">Hardware</div>
+      <div class="skill-chip-value">Sensor Integration · Feedback Systems</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header reveal">
+    <span class="section-label">Work</span>
+    <h2 class="section-title">Projects</h2>
+  </div>
+
+  <div class="projects-grid">
+
+    <!-- Smart Cane — Featured -->
+    <div class="project-card featured reveal">
+      <div>
+        <div class="project-status status-live">
+          <span class="status-dot"></span> Completed
+        </div>
+        <div class="project-award">🏆 Cruz Hacks 2026 — Sponsor & Health Hack Winner</div>
+        <h3 class="project-title">Assistive Smart Cane</h3>
+        <p class="project-desc">An award-winning smart cane that helps visually impaired individuals detect sidewalk ledges and elevation changes using real-time sensor feedback and vibration alerts.</p>
+        <div class="tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">HTML/CSS</span>
+          <span class="tag">Python</span>
+          <span class="tag">IFMagic Sensors</span>
+          <span class="tag">Hardware Integration</span>
+          <span class="tag">Git</span>
+        </div>
+      </div>
+      <div>
+        <ul class="project-highlights">
+          <li>Built front-end interface to surface real-time ledge detection alerts</li>
+          <li>Calibrated IFMagic sensors for accurate distance & elevation measurement</li>
+          <li>Designed vibration feedback system with low-latency response</li>
+          <li>Collaborated with multidisciplinary team under hackathon constraints</li>
+          <li>Presented to judges & sponsors — won 2 awards for innovation and accessibility impact</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Recipe App -->
+    <div class="project-card reveal">
+      <div class="project-status status-wip">
+        <span class="status-dot"></span> In Progress
+      </div>
+      <h3 class="project-title">AI Smart Recipe App</h3>
+      <p class="project-desc">An iOS app that suggests meals based on your pantry ingredients, powered by an AI chef chatbot and built with SwiftUI.</p>
+      <ul class="project-highlights">
+        <li>AI chef via Anthropic API + URLSession</li>
+        <li>Local pantry storage with SwiftData</li>
+        <li>Smooth animations with matchedGeometryEffect</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Swift</span>
+        <span class="tag">SwiftUI</span>
+        <span class="tag">SwiftData</span>
+        <span class="tag">Anthropic API</span>
+        <span class="tag">Xcode</span>
+      </div>
+    </div>
+
+    <!-- Cal Hacks Volunteer -->
+    <div class="project-card reveal">
+      <div class="project-status status-live">
+        <span class="status-dot"></span> Experience
+      </div>
+      <h3 class="project-title">Cal Hacks Volunteer</h3>
+      <p class="project-desc">Supported operations at one of the world's largest collegiate hackathons. Gained deep exposure to the builder ecosystem and networked with engineers and founders.</p>
+      <ul class="project-highlights">
+        <li>Event logistics & participant support</li>
+        <li>Networking with engineers & founders</li>
+        <li>Firsthand view of the hackathon ecosystem</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Leadership</span>
+        <span class="tag">Community</span>
+        <span class="tag">Networking</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- UPCOMING -->
+<section id="upcoming">
+  <div class="section-header reveal">
+    <span class="section-label" style="color: var(--accent2)">What's Next</span>
+    <h2 class="section-title">Upcoming Projects</h2>
+  </div>
+  <div class="upcoming-grid">
+    <div class="upcoming-card reveal">
+      <div class="upcoming-icon">📓</div>
+      <h3 class="upcoming-title">AI Journal App</h3>
+      <p class="upcoming-desc">Daily journaling with AI-powered weekly summaries, mood trend detection, and visual sentiment charts over time.</p>
+    </div>
+    <div class="upcoming-card reveal">
+      <div class="upcoming-icon">💪</div>
+      <h3 class="upcoming-title">Habit Tracker & Workout Planner</h3>
+      <p class="upcoming-desc">SwiftUI habit tracking with GitHub-style contribution heatmaps, streaks, and optional HealthKit integration.</p>
+    </div>
+    <div class="upcoming-card reveal">
+      <div class="upcoming-icon">📄</div>
+      <h3 class="upcoming-title">AI Resume Builder</h3>
+      <p class="upcoming-desc">Input your experience, get polished AI-generated resume bullets optimized for ATS systems, with PDF export.</p>
+    </div>
+    <div class="upcoming-card reveal">
+      <div class="upcoming-icon">🎬</div>
+      <h3 class="upcoming-title">AI Movie Picker</h3>
+      <p class="upcoming-desc">Tell the AI your mood or vibe and get a personalized movie recommendation with trailers and streaming info.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-glow"></div>
+  <p class="contact-label reveal">Get In Touch</p>
+  <h2 class="contact-heading reveal">Let's Build<br>Something.</h2>
+  <p class="contact-sub reveal">I'm actively seeking internship opportunities. If you think I'd be a good fit, I'd love to hear from you.</p>
+  <div class="contact-links reveal">
+    <a href="mailto:vincenttran446@gmail.com" class="btn btn-primary">✉ Email Me</a>
+    <a href="https://github.com/vinceanityy" target="_blank" class="btn btn-ghost">GitHub</a>
+    <a href="https://www.linkedin.com/in/vincent-tran-a459332b5/" target="_blank" class="btn btn-ghost">LinkedIn</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Vincent Tran</span>
+  <span>Built with care · San Jose, CA</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
